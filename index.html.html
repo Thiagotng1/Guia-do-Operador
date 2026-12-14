@@ -1,0 +1,787 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guia do Operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: página clara e enxuta. Título, abas em pílula, cards brancos com borda fina (ícone, nome, descrição, 4 pontos, "Saiba mais"). Uma única cor de destaque. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f4f5f7;
+  --fg: #151a23;
+  --muted: #566070;
+  --line: #e3e6eb;
+  --accent: #d9430b;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdeee7;
+  --tab-on: #151a23;
+  --tab-on-ink: #ffffff;
+  --ok: #17a05a;
+  --warn-bg: #fff4d6;
+  --warn-fg: #5e3a00;
+  --warn-line: #ebcf7f;
+  --font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115;
+    --surface: #15181e;
+    --subtle: #1c2027;
+    --fg: #f1f3f7;
+    --muted: #a6aebb;
+    --line: #2a2f38;
+    --accent: #ff8050;
+    --accent-ink: #1a0b04;
+    --accent-soft: #3a2218;
+    --tab-on: #f1f3f7;
+    --tab-on-ink: #0f1115;
+    --ok: #46c985;
+    --warn-bg: #3a2f10;
+    --warn-fg: #f2d68c;
+    --warn-line: #6d5618;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115;
+  --surface: #15181e;
+  --subtle: #1c2027;
+  --fg: #f1f3f7;
+  --muted: #a6aebb;
+  --line: #2a2f38;
+  --accent: #ff8050;
+  --accent-ink: #1a0b04;
+  --accent-soft: #3a2218;
+  --tab-on: #f1f3f7;
+  --tab-on-ink: #0f1115;
+  --ok: #46c985;
+  --warn-bg: #3a2f10;
+  --warn-fg: #f2d68c;
+  --warn-line: #6d5618;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+
+/* Barra superior */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-block: .75rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.logo { font-weight: 800; font-size: 1.1rem; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.menu { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.menu a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; padding-block: .35rem; }
+.menu a:hover { color: var(--accent); }
+.search { flex: 1 1 200px; min-width: 0; margin-left: auto; max-width: 300px; }
+.search input {
+  width: 100%; min-height: 42px; font: inherit; font-size: .95rem; color: var(--fg);
+  background: var(--subtle); border: 1px solid transparent; border-radius: 99px; padding: .4rem 1rem;
+}
+.search input::placeholder { color: var(--muted); }
+a:focus-visible, input:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { .search { flex-basis: 100%; max-width: none; margin-left: 0; } }
+
+main { max-width: 1120px; margin: 0 auto; padding-top: 2.25rem; min-width: 0; }
+
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .5rem; font-weight: 800; text-wrap: balance; }
+h1.biglabel { text-transform: uppercase; letter-spacing: .02em; }
+h2 { font-size: 1.15rem; margin: 2.25rem 0 .7rem; font-weight: 700; }
+h3 { font-size: 1.05rem; margin: 0 0 .3rem; font-weight: 700; }
+p { margin: 0 0 1rem; max-width: 64ch; }
+ul { margin: 0 0 1rem; padding-left: 1.25rem; max-width: 64ch; }
+li { margin-bottom: .5rem; }
+.sub { color: var(--muted); font-size: 1.05rem; max-width: 60ch; margin-bottom: 1.5rem; }
+.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 .4rem; }
+
+/* Abas em pílula */
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1.5rem; }
+.tab {
+  font: inherit; font-size: .95rem; font-weight: 600; min-height: 42px; padding: .4rem 1.1rem; border-radius: 99px; cursor: pointer;
+  background: var(--subtle); color: var(--fg); border: 1px solid transparent;
+}
+.tab:hover { border-color: var(--line); }
+.tab[aria-pressed="true"] { background: var(--tab-on); color: var(--tab-on-ink); }
+.catline { color: var(--muted); max-width: 66ch; margin: 0 0 1.25rem; }
+
+.ico { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; margin-bottom: 1rem; flex: none; }
+.ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.pcard {
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.35rem; text-decoration: none; color: var(--fg); min-width: 0;
+}
+.pcard:hover { border-color: var(--accent); }
+.pcard h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+.pcard .what { font-size: .95rem; line-height: 1.5; color: var(--muted); margin: 0 0 1.1rem; }
+.checks { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.checks li { display: flex; gap: .55rem; align-items: baseline; font-size: .88rem; line-height: 1.4; margin-bottom: .4rem; }
+.checks li::before { content: "✓"; color: var(--ok); font-weight: 800; flex: none; }
+.more { margin-top: auto; color: var(--accent); font-weight: 700; font-size: .95rem; }
+.pcard:hover .more { text-decoration: underline; }
+
+/* Página do produto */
+.back { display: inline-block; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; margin-bottom: 1.25rem; padding-block: .3rem; }
+.back:hover { color: var(--accent); }
+.hero { margin-bottom: 1.5rem; }
+.pill { display: block; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .75rem; }
+.head { display: flex; gap: 1rem; align-items: center; margin-bottom: .75rem; }
+.head .ico { margin: 0; width: 52px; height: 52px; }
+.head h1 { margin: 0; }
+.hero .lead { font-size: 1.15rem; margin: 0; max-width: 60ch; color: var(--muted); }
+.simple { background: var(--accent-soft); border-radius: 14px; padding: 1.2rem 1.4rem; max-width: 760px; }
+.simple b { display: block; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: .35rem; }
+.simple p { margin: 0; font-size: 1.2rem; line-height: 1.5; font-weight: 600; max-width: none; }
+.compare { max-width: 64ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .25rem 2.5rem; }
+.two > div { min-width: 0; }
+.checklist { list-style: none; padding: 0; max-width: 64ch; }
+.checklist li { display: flex; gap: .65rem; align-items: baseline; }
+.checklist li::before { content: "✓"; color: var(--ok); font-weight: 800; flex: none; }
+.facts { border: 1px solid var(--line); border-radius: 14px; max-width: 800px; margin: 0; }
+.facts div { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: .25rem 1.25rem; padding: .8rem 1.2rem; border-bottom: 1px solid var(--line); }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { font-weight: 600; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+@media (max-width: 560px) { .facts div { grid-template-columns: 1fr; } }
+.notmix { background: var(--subtle); border-radius: 12px; padding: 1rem 1.2rem; max-width: 760px; margin-bottom: .6rem; }
+.notmix b { display: block; margin-bottom: .15rem; }
+.notmix b::before { content: "≠ "; color: var(--accent); font-weight: 800; }
+.words .term { padding: .75rem 0; border-bottom: 1px solid var(--line); max-width: 66ch; }
+.words .term:first-child { border-top: 1px solid var(--line); }
+.term dt { font-weight: 700; }
+.term dd { margin: .1rem 0 0; color: var(--muted); }
+dl { margin: 0; }
+.others { display: flex; flex-wrap: wrap; gap: .5rem; }
+.others a { text-decoration: none; color: var(--fg); background: var(--subtle); border-radius: 99px; padding: .5rem 1.1rem; font-weight: 600; font-size: .95rem; }
+.others a:hover { color: var(--accent); }
+
+/* Tabelas */
+.tablewrap { overflow-x: auto; max-width: 900px; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 1rem; }
+th, td { text-align: left; padding: .8rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--subtle); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; }
+.tablewrap a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.tablewrap a:hover { text-decoration: underline; }
+ol.steps { padding-left: 1.4rem; }
+
+.todo { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); border-radius: 6px; padding: .05rem .5rem; font-size: .95rem; }
+.todo b { text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; margin-right: .35rem; }
+.notice { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); border-radius: 12px; padding: .9rem 1.1rem; margin-top: 1.5rem; font-size: 1rem; max-width: 760px; }
+.empty { color: var(--muted); padding: 1rem 0; }
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#inicio">Guia do Operador</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#inicio">Produtos</a>
+      <a href="#comece">Comece aqui</a>
+      <a href="#qual">Qual produto?</a>
+      <a href="#fatura">Fatura</a>
+      <a href="#glossario">Glossário</a>
+    </nav>
+    <div class="search">
+      <input id="busca" type="search" placeholder="Buscar (ex.: IP fixo, RAV, backup)" aria-label="Buscar no guia" autocomplete="off">
+    </div>
+  </div>
+</header>
+<main id="main" aria-live="polite"></main>
+
+<script>
+/* ============================================================
+   CONTEÚDO
+   Baseado nos descritivos de produto enviados (v.01, 2025).
+   Trechos que começam com "A CONFIRMAR:" aparecem em amarelo:
+   informação que ainda não está nos descritivos.
+   ============================================================ */
+
+var ICONS = {
+  globe:  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+  server: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+  link:   '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  net:    '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5.5M12 11.5l6 5.5"/>',
+  p2p:    '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/>',
+  hub:    '<circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="5" r="1.8"/><circle cx="19.5" cy="5" r="1.8"/><circle cx="4.5" cy="19" r="1.8"/><circle cx="19.5" cy="19" r="1.8"/><path d="M6 6.2l4.2 4M18 6.2l-4.2 4M6 17.8l4.2-4M18 17.8l-4.2-4"/>',
+  swap:   '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  box:    '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  cloud:  '<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10.5a3.8 3.8 0 0 1-.5 7.5z"/><path d="M12 12v5M9.8 14.5L12 12l2.2 2.5"/>',
+  phone:  '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  gift:   '<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-3-5 0 .5 1.5 3 1 5 0zM12 9c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/>',
+  users:  '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.3c1.8.8 3 2.7 3 5.7"/>'
+};
+function ico(n) { return '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg></span>'; }
+
+var CATS = [
+  { id: 'conectividade', cor: 'internet', icone: 'globe', nome: 'Internet', pergunta: 'O cliente quer internet', frase: 'Produtos que levam a internet até a empresa.' },
+  { id: 'redes', cor: 'redes', icone: 'net', nome: 'Redes entre unidades', pergunta: 'O cliente quer ligar matriz e filiais', frase: 'Produtos que ligam as unidades da empresa entre si, sem passar pela internet pública.' },
+  { id: 'seguranca', cor: 'seguranca', icone: 'shield', nome: 'Segurança', pergunta: 'O cliente quer proteção', frase: 'Produtos que protegem a conexão e os dados da empresa.' },
+  { id: 'nuvem', cor: 'nuvem', icone: 'cloud', nome: 'Nuvem', pergunta: 'O cliente quer guardar dados', frase: 'Produtos que guardam os dados da empresa fora do escritório.' },
+  { id: 'voz', cor: 'voz', icone: 'phone', nome: 'Voz', pergunta: 'O cliente quer telefone', frase: 'Produtos de telefonia da empresa.' },
+  { id: 'beneficios', cor: 'beneficios', icone: 'gift', nome: 'Bônus do plano', pergunta: 'Extras que já vêm no plano, de graça', frase: 'Serviços extras que acompanham o plano sem custo.' }
+];
+function cat(id) { return CATS.filter(function (c) { return c.id === id; })[0]; }
+
+var P = [
+  {
+    id: 'business', cat: 'conectividade', icone: 'globe', nome: 'Ligga Business',
+    serve: 'Internet em fibra para pequenas e médias empresas, no formato mais próximo da internet que o operador já conhece.',
+    pontos: ['Fibra óptica (GPON)', 'Velocidades de 400 a 700 Mbps', 'Download igual ao upload', 'Modem incluído, sem custo'],
+    simples: 'É a internet de fibra para empresa pequena ou média. Funciona como a internet residencial, mas com velocidade alta e igual para baixar e para enviar.',
+    comparacao: 'Pense na internet de casa, só que com mais velocidade e feita para o dia a dia de um escritório.',
+    quem: ['Pequenas e médias empresas que precisam de internet rápida e estável'],
+    traz: [
+      'Conexão 100% em fibra óptica, tecnologia GPON',
+      'Planos de 400, 500, 600 e 700 Mbps, conforme disponibilidade e cobertura técnica',
+      'Velocidade simétrica: download e upload na mesma velocidade',
+      'Uso ilimitado, sem franquia de consumo',
+      'IP dinâmico (muda de tempos em tempos, não é fixo)',
+      'Modem ONT cedido em comodato, sem custo adicional',
+      'Atendimento em diversas cidades do Paraná'
+    ],
+    ficha: [['Velocidades', '400, 500, 600 ou 700 Mbps'], ['IP', 'Dinâmico'], ['Instalação', 'Até 21 dias úteis, se não houver imprevisto do cliente'], ['Cobrança', 'Mensalidade fixa conforme o plano'], ['Suporte', 'Central corporativa 24 horas, 7 dias']],
+    naoConfundir: [['Ligga Business × IP Direto', 'O Business tem IP dinâmico e é voltado ao uso do dia a dia. O IP Direto tem IP fixo e serve para quem precisa de um endereço que não muda, como quem hospeda sistema ou site.']],
+    termos: ['gpon', 'simetrica', 'ip-dinamico', 'comodato', 'ont']
+  },
+  {
+    id: 'business-ic', cat: 'conectividade', icone: 'users', nome: 'Ligga Business IC',
+    serve: 'Internet em fibra com preço especial para os funcionários de empresas clientes.',
+    pontos: ['Programa "In Company"', 'O funcionário contrata com CPF', 'Plano de 600 Mbps simétrico', 'A empresa não paga para aderir'],
+    simples: 'É um benefício que a empresa cliente oferece aos seus funcionários. Quem contrata é o funcionário, no próprio nome, e recebe internet de fibra com preço diferenciado.',
+    comparacao: 'A empresa é a parceira do programa. O cliente que contrata a internet é a pessoa física.',
+    quem: ['Empresas que já são clientes corporativas (B2B) e querem oferecer um benefício de internet aos colaboradores'],
+    traz: [
+      'A empresa precisa ser cliente corporativa ativa e aceitar o contrato do programa',
+      'A adesão não tem custo para a empresa',
+      'A empresa avisa os funcionários pelos canais internos',
+      'O funcionário contrata com o próprio CPF',
+      'Plano de 600 Mbps, fibra GPON, simétrico, sem franquia, IP dinâmico',
+      'Modem ONT em comodato, sem custo adicional'
+    ],
+    ficha: [['Velocidade', '600 Mbps, conforme cobertura'], ['Quem contrata', 'O funcionário (pessoa física, com CPF)'], ['Custo para a empresa', 'Nenhum'], ['Instalação', 'Até 21 dias úteis'], ['Suporte', 'Central corporativa 24 horas, 7 dias']],
+    naoConfundir: [['Business IC × Business', 'O Business é contratado pela empresa, para a empresa. O Business IC é contratado pelo funcionário, por meio de um programa de parceria da empresa dele.']],
+    termos: ['gpon', 'simetrica', 'ip-dinamico', 'comodato', 'ont']
+  },
+  {
+    id: 'ip-direto', cat: 'conectividade', icone: 'server', nome: 'IP Direto',
+    serve: 'Internet para empresas que precisam de um endereço IP fixo, só delas, e de alta velocidade.',
+    pontos: ['IP fixo e exclusivo', 'De 20 Mbps a 5 Gbps', 'Download igual ao upload', 'Sem filtros no tráfego'],
+    simples: 'É uma internet que vem com um endereço IP fixo, que não muda e não é dividido com outros clientes. Esse endereço identifica a empresa na internet.',
+    comparacao: 'O IP fixo é como o endereço de uma loja: sempre o mesmo, e só dela. Quem precisa ser encontrado na internet, ou quer liberar acessos por endereço, precisa disso.',
+    quem: ['Pequenas, médias e grandes empresas que precisam de internet de alta capacidade e confiável'],
+    traz: [
+      '1 endereço IPv4 público, fixo e exclusivo (não é compartilhado como no CGNAT)',
+      'Endereços IPv6 também, em um bloco /48',
+      'Velocidade simétrica, de 20 Mbps a 5 Gbps',
+      'Internet sem filtros: permite servidor web, e-mail, voz pela internet (VoIP) e outros',
+      'Acesso por cabo óptico, entregue em porta de rede RJ45',
+      'Para clientes que são provedores (AS), é possível ativar BGP',
+      'DNS da Ligga para consulta e registro secundário'
+    ],
+    ficha: [['Velocidades', '20 Mbps a 5 Gbps'], ['IP', 'Fixo, público e exclusivo'], ['Acima de 100 Mbps', 'Precisa de consulta de viabilidade'], ['Instalação', 'Até 21 dias úteis'], ['Cobrança', 'Mensalidade por ponto, conforme a banda. Mais taxa de instalação e, se for o caso, taxa de acesso']],
+    naoConfundir: [
+      ['IP Direto × Business', 'O Business tem IP dinâmico. O IP Direto tem IP fixo e exclusivo.'],
+      ['IP Direto × IP Internet Corporativa com SVA', 'São a mesma internet. A versão "com SVA" inclui benefícios extras, como biblioteca digital e clube de descontos.']
+    ],
+    termos: ['ip-fixo', 'cgnat', 'simetrica', 'bgp', 'viabilidade']
+  },
+  {
+    id: 'ip-sva', cat: 'conectividade', icone: 'gift', nome: 'IP Internet Corporativa com SVA',
+    serve: 'A mesma internet do IP Direto, com serviços extras incluídos, como biblioteca digital e clube de descontos.',
+    pontos: ['IP fixo e exclusivo', 'De 20 Mbps a 5 Gbps', 'Clube de vantagens incluso', 'Biblioteca e revistas digitais'],
+    simples: 'É o IP Direto com um pacote de benefícios junto. A internet é a mesma. O que muda são os serviços extras (SVAs) que o cliente recebe.',
+    comparacao: 'Pense em uma internet corporativa de IP fixo que vem com "brindes": acesso a clube de descontos, livros e revistas digitais.',
+    quem: ['Pequenas, médias e grandes empresas que precisam de internet de alta capacidade e confiável'],
+    traz: [
+      'Toda a internet do IP Direto: IP fixo, simétrica, de 20 Mbps a 5 Gbps',
+      'Clube Ligga de Vantagens: cupons e descontos em mais de 500 lojas físicas e online, com reduções de até 60%',
+      'Ligga Biblioteca: livros digitais, com títulos novos todo mês',
+      'Ligga Revistas: revistas digitais de circulação nacional, atualizadas com frequência',
+      'No plano Ouro: 4 acessos ao Clube, 4 livros digitais por mês e 3 revistas digitais por mês'
+    ],
+    ficha: [['Velocidades', '20 Mbps a 5 Gbps'], ['IP', 'Fixo, público e exclusivo'], ['Benefícios (plano Ouro)', '4 acessos ao Clube, 4 livros e 3 revistas por mês'], ['Instalação', 'Até 21 dias úteis'], ['Cobrança', 'Mensalidade por ponto, conforme a banda. Mais taxa de instalação e, se for o caso, taxa de acesso']],
+    naoConfundir: [['Com SVA × IP Direto', 'A internet é igual. A diferença é o pacote de benefícios (SVAs) que vem junto.']],
+    termos: ['sva', 'ip-fixo', 'cgnat', 'simetrica'],
+    atencao: 'Sobre os SVAs: no plano eles aparecem como Biblioteca virtual. É um bônus que sempre vem junto e é apresentado ao cliente como gratuito.'
+  },
+  {
+    id: 'fibra-connect', cat: 'conectividade', icone: 'link', nome: 'Fibra Connect',
+    serve: 'Link dedicado de internet em fibra, com várias opções de velocidade e redundância.',
+    pontos: ['Link dedicado em fibra', 'Simétrico, assimétrico ou OnDemand', 'De 20 Mbps a 5 Gbps', 'Fibra reserva opcional'],
+    simples: 'É um link de internet dedicado, ou seja, uma conexão reservada para a empresa. O cliente escolhe o tipo de velocidade que combina com o uso dele.',
+    comparacao: 'É a versão mais flexível da internet corporativa: dá para aumentar a velocidade quando precisar e contratar uma segunda fibra para o caso de a primeira falhar.',
+    quem: ['Empresas que usam videoconferência, sistemas em nuvem ou serviços que dependem de conexão estável'],
+    traz: [
+      'Link dedicado sobre fibra óptica',
+      'Simétrico: download igual ao upload',
+      'Assimétrico: upload de até 50% do download',
+      'OnDemand: possibilidade de aumentar a velocidade, seguindo a tabela de velocidades',
+      'Prefixo IPv4 /30 e, opcionalmente, IPv6 /56',
+      'Redundância de fibra óptica (opcional)',
+      'Roteamento BGP, mediante formulário específico'
+    ],
+    ficha: [['Velocidades', '20 Mbps a 5 Gbps'], ['Acima de 500 Mbps simétrico', 'Só em circuitos Metro Ethernet, não em GPON'], ['Instalação', 'Até 21 dias úteis'], ['Cobrança', 'Mensalidade por ponto, conforme a banda. Mais taxa de instalação e, se for o caso, taxa de acesso'], ['Abrangência', 'Conforme viabilidade técnica']],
+    naoConfundir: [['Fibra Connect × IP Direto', 'Os dois entregam internet em fibra com IP fixo. O Fibra Connect tem mais opções de tipo de velocidade (assimétrica e OnDemand) e de redundância.']],
+    termos: ['link-dedicado', 'simetrica', 'redundancia', 'bgp', 'metro']
+  },
+
+  {
+    id: 'rav', cat: 'redes', icone: 'net', nome: 'RAV (Rede de Alta Velocidade)',
+    serve: 'Rede privada que liga a matriz e as filiais da empresa, sem passar pela internet.',
+    pontos: ['Liga matriz e filiais', 'Rede isolada da internet', 'De 1 Mbps a 10 Gbps', 'Segunda fibra opcional'],
+    simples: 'É uma rede só da empresa, que conecta todas as suas unidades entre si. Os dados vão de uma unidade a outra sem passar pela internet pública.',
+    comparacao: 'Imagine uma estrada particular ligando a matriz às filiais. Só os carros da empresa andam nela. Por isso é mais segura.',
+    quem: ['Empresas com várias unidades no Paraná que precisam trocar dados entre elas', 'Vendido apenas ao cliente final, sem revenda'],
+    traz: [
+      'Interligação de redes privadas, isoladas da internet',
+      'Velocidades de 1 Mbps a 10 Gbps, em valores pré-definidos',
+      'O tráfego da empresa corre em uma rede privada exclusiva dela (VPN)',
+      'Entrega em porta de rede RJ45, com equipamento da Ligga cedido (EDD)',
+      'RAV_Red: segunda fibra por outro caminho, que assume sozinha se a principal falhar',
+      'O cliente não acessa a configuração do equipamento de acesso'
+    ],
+    ficha: [['Velocidades', '1 Mbps a 10 Gbps'], ['Acima de 100 Mbps', 'Precisa de consulta de viabilidade'], ['Instalação', 'Até 21 dias úteis'], ['Cobrança', 'Mensalidade por ponto, conforme a banda. Mais taxa de instalação e, se for o caso, taxa de acesso'], ['Suporte', 'Central corporativa 24 horas, 7 dias']],
+    naoConfundir: [
+      ['RAV × internet', 'O RAV não dá acesso à internet. Ele só conecta os pontos da empresa entre si. Se o cliente também precisa de internet, contrata outro produto.'],
+      ['RAV × RAV L2', 'O RAV liga vários pontos e trabalha com endereços IP. O RAV L2 liga só dois pontos, como se fosse um cabo de rede entre eles.']
+    ],
+    termos: ['vpn', 'mpls', 'edd', 'redundancia', 'viabilidade']
+  },
+  {
+    id: 'rav-l2', cat: 'redes', icone: 'p2p', nome: 'RAV L2',
+    serve: 'Conexão direta entre dois pontos da empresa, como se fosse um cabo de rede de uma unidade até a outra.',
+    pontos: ['Liga exatamente 2 pontos', 'Funciona como um cabo de rede', 'Transporta redes locais (VLANs)', 'Rede privada e isolada'],
+    simples: 'É uma ligação direta entre dois endereços da empresa, por exemplo matriz e uma filial, ou uma unidade e um data center. As redes dos dois lados se comportam como se fossem uma só.',
+    comparacao: 'É como esticar um cabo de rede de um prédio ao outro. O cliente usa a configuração de rede dele, sem depender da operadora.',
+    quem: ['Empresas que precisam ligar duas redes locais com alta velocidade', 'Matriz e filial, ou unidade e data center'],
+    traz: [
+      'Conexão ponto a ponto entre 2 localidades (não é multiponto)',
+      'Transporta quadros Ethernet, o que dá liberdade de configuração ao cliente',
+      'Aceita VLANs do cliente',
+      'Até 20 endereços MAC',
+      'Rede privada exclusiva (VPN L2 e/ou VLAN)',
+      'Entrega em porta RJ45, com equipamento cedido (EDD)'
+    ],
+    ficha: [['Pontos ligados', 'Exatamente 2'], ['Acima de 100 Mbps', 'Precisa de consulta de viabilidade'], ['Instalação', 'Até 21 dias úteis'], ['Cobrança', 'Conforme a banda contratada entre os dois pontos'], ['Canal do cliente corporativo', '0800 604 3939 (24 horas, 7 dias)']],
+    naoConfundir: [['RAV L2 × RAV', 'O RAV L2 liga só 2 pontos e não depende de endereçamento da operadora. O RAV liga vários pontos e trabalha com endereços IP.']],
+    termos: ['ponto-a-ponto', 'vlan', 'edd', 'vpn', 'viabilidade']
+  },
+  {
+    id: 'rav-ptt', cat: 'redes', icone: 'swap', nome: 'RAV PTT',
+    serve: 'Leva um provedor de internet até um Ponto de Troca de Tráfego (PTT), onde provedores trocam dados entre si.',
+    pontos: ['Para provedores de internet', 'Conecta ao PTT escolhido', 'Velocidade a partir de 10 Mbps', 'Acesso redundante opcional'],
+    simples: 'Serve para provedores de internet e grandes empresas que têm um sistema autônomo (AS). A Ligga leva a conexão do cliente até um PTT, um local onde vários provedores se encontram para trocar tráfego.',
+    comparacao: 'O PTT é como um grande ponto de encontro. A Ligga faz o "transporte" até lá. O que acontece dentro do PTT é com o PTT.',
+    quem: ['Provedores de internet (AS)', 'Grandes empresas que têm sistema autônomo próprio'],
+    traz: [
+      'Conexão entre o cliente (ponta A) e o PTT escolhido (ponta B)',
+      'O cliente escolhe a qual PTT quer se conectar',
+      'Velocidades a partir de 10 Mbps, simétricas',
+      'Rede privada exclusiva até o PTT (VPN L2 e/ou VLAN)',
+      'Acesso redundante opcional, com troca automática',
+      'Disponibilidade de 99,60% (acesso simples) e 99,90% (redundante), medida por ano, com reparo em até 8 horas'
+    ],
+    ficha: [['Velocidades', 'A partir de 10 Mbps'], ['Acima de 100 Mbps', 'Precisa de consulta de viabilidade'], ['Instalação', 'Até 21 dias úteis'], ['Quem cuida do PTT', 'Suporte da troca de tráfego é direto entre o cliente e o PTT. A Ligga cuida só da conexão até ele'], ['Canal do cliente corporativo', '0800 604 3939 (24 horas, 7 dias)']],
+    naoConfundir: [['RAV PTT × outros RAVs', 'Os outros RAVs ligam unidades da empresa. O RAV PTT é para provedores e não é o produto certo para a maioria dos clientes.']],
+    termos: ['ptt', 'as', 'vlan', 'redundancia', 'viabilidade']
+  },
+  {
+    id: 'ehsn', cat: 'redes', icone: 'hub', nome: 'EHSN',
+    serve: 'Rede privada em estrela: um ponto central de alta velocidade conectado a vários pontos menores.',
+    pontos: ['Ponto central + pontos comuns', 'Rede isolada da internet', 'Central de 1 a 100 Gbps', 'Pontos de 100 Mbps a 10 Gbps'],
+    simples: 'É uma rede privada em que uma unidade principal, o Ponto Concentrador, recebe a conexão de várias outras. O ponto principal tem uma velocidade bem alta, e os demais têm velocidades menores.',
+    comparacao: 'Imagine uma central com vários caminhos saindo dela, um para cada filial. A central precisa ser larga porque recebe o tráfego de todos.',
+    quem: ['Empresas de pequeno, médio e grande porte', 'O produto é voltado a operadoras e prestadores licenciados pela Anatel, que ligam vários pontos a um concentrador'],
+    traz: [
+      'Rede privada (VPN), isolada da internet',
+      'Ponto Concentrador de 1 Gbps a 100 Gbps',
+      'Pontos Comuns de 100 Mbps a 10 Gbps',
+      'Novos pontos podem ser adicionados conforme a necessidade',
+      'Entrega em porta RJ45 ou SFP+, com equipamento cedido (EDD)',
+      'A Ligga gerencia a complexidade da rede'
+    ],
+    ficha: [['Ponto Concentrador', '1 a 100 Gbps'], ['Pontos Comuns', '100 Mbps a 10 Gbps'], ['Instalação', 'Até 21 dias úteis'], ['Suporte', 'Central corporativa 24 horas, 7 dias']],
+    naoConfundir: [['EHSN × RAV', 'Os dois são redes privadas. O EHSN tem um ponto central de altíssima velocidade ligado a vários pontos. O RAV conecta os pontos da empresa com velocidades definidas por ponto.']],
+    termos: ['vpn', 'mpls', 'edd', 'viabilidade']
+  },
+  {
+    id: 'porta-lan', cat: 'redes', icone: 'box', nome: 'Porta LAN',
+    serve: 'O equipamento instalado no cliente, com 4 portas, que permite usar mais de um serviço no mesmo aparelho.',
+    pontos: ['Equipamento com 4 portas de rede', 'Vem com o RAV_LAN', 'Aceita RAV_Red, IP Direto e EHSN', 'Dois modelos, conforme a velocidade'],
+    simples: 'Não é um serviço de conexão, é o equipamento onde a conexão chega no cliente. Ele tem 4 portas, então um único aparelho pode atender vários serviços da Ligga.',
+    comparacao: 'Em vez de um aparelho para cada serviço, o cliente tem um só, com várias portas.',
+    quem: ['Clientes que contratam RAV_LAN e podem acrescentar outros serviços depois'],
+    traz: [
+      'Até 2 Gbps: Datacom EDD 2/04, compacto, com 4 portas RJ-45',
+      'De 2 Gbps até 10 Gbps: Datacom DM4370, com 4 portas RJ-45 e interfaces SFP',
+      'Um equipamento atende RAV_LAN, RAV_Red, IP Direto e EHSN',
+      'Menos equipamentos, menos pontos de falha',
+      'Expansão sem comprar novo hardware'
+    ],
+    ficha: [['Até 2 Gbps', 'Datacom EDD 2/04'], ['De 2 a 10 Gbps', 'Datacom DM4370'], ['Portas', '4 portas Ethernet']],
+    naoConfundir: [['Porta LAN × RAV', 'O RAV é o serviço. A Porta LAN é o aparelho em que ele é entregue.']],
+    termos: ['edd', 'lan']
+  },
+  {
+    id: 'sd-wan', cat: 'redes', icone: 'cloud', nome: 'SD-WAN',
+    serve: 'Gerencia por software a conexão entre filiais e data centers, escolhendo o melhor caminho para cada tipo de tráfego.',
+    pontos: ['Controle em uma tela só', 'Escolhe a melhor rota sozinho', 'Firewall e criptografia integrados', 'Usa várias conexões ao mesmo tempo'],
+    simples: 'É uma forma inteligente de gerenciar a rede da empresa. Um software decide por onde cada tipo de dado deve passar para funcionar melhor, e tudo é controlado de um lugar só.',
+    comparacao: 'É como um aplicativo de trânsito para a rede: vê onde está livre e manda cada dado pelo melhor caminho.',
+    quem: ['Médias e grandes empresas, públicas e privadas, com várias unidades'],
+    traz: [
+      'Gestão centralizada em uma plataforma',
+      'Roteamento inteligente e priorização de aplicações importantes',
+      'Funciona com várias conexões: MPLS, banda larga, 4G/5G',
+      'Segurança embutida: firewall de nova geração, criptografia, segmentação',
+      'Consultoria na implantação, configuração remota e documentação em português',
+      'Duas versões: PRO e PLUS'
+    ],
+    ficha: [['SD-WAN PRO', 'Até 50 regras de firewall, 3 links de internet, 6 VPNs entre sites'], ['SD-WAN PLUS', 'Tudo do PRO, mais BGP, relatórios automáticos, IPS, antivírus e filtros de DNS, vídeo e URL'], ['Cobrança', 'Mensalidade fixa tabelada'], ['Compra e instalação', 'Projeto sob medida: o equipamento leva em média 30 dias para chegar'], ['Observação', 'O cliente deve fornecer qualquer hardware e software adicional necessário']],
+    naoConfundir: [['SD-WAN × RAV', 'O RAV é uma rede privada em fibra. O SD-WAN é um software que organiza e protege as conexões que a empresa já tem, inclusive internet comum.']],
+    termos: ['firewall', 'vpn', 'mpls', 'bgp']
+  },
+
+  {
+    id: 'anti-ddos', cat: 'seguranca', icone: 'shield', nome: 'Anti-DDoS',
+    serve: 'Protege a conexão da empresa contra ataques que tentam derrubá-la com excesso de tráfego.',
+    pontos: ['Monitora o tráfego o tempo todo', 'Detecta ataques de excesso de tráfego', 'Reduz o ataque automaticamente', 'Avisa o cliente por e-mail'],
+    simples: 'Um ataque DDoS lota a conexão com tráfego falso para o serviço do cliente sair do ar. O Anti-DDoS vigia o tráfego, percebe o ataque e limpa o que é falso para o tráfego verdadeiro continuar passando.',
+    comparacao: 'É como um segurança na porta de uma loja: se uma multidão chega só para atrapalhar, ele barra e deixa os clientes de verdade entrarem.',
+    quem: ['Clientes corporativos com serviços importantes na internet, que não podem ficar fora do ar'],
+    traz: [
+      'Monitoramento em tempo real da rede, com a ferramenta Peakflow (NETSCOUT)',
+      'Detecção de comportamentos fora do padrão',
+      'Mitigação automática ou manual do ataque',
+      'Ataques muito grandes (acima de 30 Gbps) são desviados para a nuvem',
+      'Alertas por e-mail para os responsáveis técnicos do cliente',
+      'Relatórios diários, semanais ou mensais em PDF'
+    ],
+    ficha: [['O que protege', 'Redes, IPs ou serviços escolhidos junto com o cliente'], ['Avisos', 'Por e-mail para os contatos técnicos'], ['Relatórios', 'PDF, em frequência definida']],
+    naoConfundir: [['Anti-DDoS × firewall', 'O Anti-DDoS protege contra excesso de tráfego, que derruba a conexão. O firewall controla o que pode ou não entrar e sair da rede.']],
+    termos: ['ddos', 'firewall'],
+    todo: 'A CONFIRMAR: público, prazos e forma de cobrança do Anti-DDoS (o documento enviado é um checklist técnico).'
+  },
+
+  {
+    id: 'cloud-backup', cat: 'nuvem', icone: 'cloud', nome: 'Cloud Backup',
+    serve: 'Guarda cópias dos arquivos e sistemas da empresa na nuvem, para recuperar tudo se algo der errado.',
+    pontos: ['Cópias de arquivos e sistemas', 'Planos de 50 GB a 500 GB', 'Protege contra vírus e invasores', 'Acesso seguro com 2 fatores'],
+    simples: 'É um cofre na nuvem para os dados da empresa. Se um computador quebrar, um arquivo for apagado ou um vírus sequestrar os dados, o cliente recupera tudo a partir da cópia.',
+    comparacao: 'O OneDrive sincroniza uma pasta. O Cloud Backup copia o sistema e os arquivos inteiros, e inclui proteção contra vírus.',
+    quem: ['Empresas do segmento corporativo ou governo que precisam de backup em nuvem'],
+    traz: [
+      'Backup completo ou só do que mudou (incremental)',
+      'Recuperação rápida de arquivos, sistemas ou máquinas inteiras',
+      'Proteção contra vírus e invasores',
+      'Criptografia: só o cliente, com a chave dele, consegue restaurar',
+      'Sem cobrança por quantidade de dados trafegados',
+      'Gestão pelo próprio cliente em um portal web',
+      'Tecnologia Acronis'
+    ],
+    ficha: [['Planos', '50 GB, 100 GB, 250 GB e 500 GB'], ['Cobrança', 'Mensalidade fixa conforme a capacidade. Quanto maior o prazo do contrato, menor o valor mensal'], ['Suporte', 'Segunda a sexta, das 8h às 18h'], ['Acesso do cliente', 'Por e-mail, com criação de senha e cadastro obrigatório do autenticador de 2 fatores']],
+    naoConfundir: [['Backup × OneDrive', 'O OneDrive sincroniza e guarda arquivos de uma pasta. O Cloud Backup copia sistemas e arquivos com total flexibilidade e protege contra vírus.']],
+    atencao: 'Atenção: se o cliente perder o autenticador de 2 fatores e o código de recuperação de 32 dígitos, não é possível recuperar os backups. A conta precisa ser reiniciada e os dados atuais são perdidos. Oriente o cliente a guardar o código em lugar seguro.',
+    termos: ['backup', '2fa']
+  },
+
+  {
+    id: 'sercomtel', cat: 'voz', icone: 'phone', nome: 'SerComtel',
+    serve: 'Serviços de telefonia para a empresa atender e ligar para os seus clientes.',
+    pontos: ['Telefonia para empresas', 'Linhas, números e ramais', 'Inclui o FastPack', 'Detalhes a confirmar'],
+    simples: 'É o serviço de telefonia da empresa: linhas e números para receber e fazer ligações e ramais para a equipe.',
+    comparacao: 'Enquanto os outros produtos cuidam da internet e das redes, este cuida das ligações de voz.',
+    quem: ['Empresas que usam o telefone para atender e vender'],
+    traz: [
+      'O FastPack faz parte deste serviço',
+      'A CONFIRMAR: o que cada contrato inclui (linhas, números, ramais, central telefônica)'
+    ],
+    ficha: [['Detalhes do produto', 'A confirmar'], ['Suporte', 'A confirmar']],
+    naoConfundir: [],
+    termos: ['ramal', '0800'],
+    todo: 'A CONFIRMAR: nenhum dos descritivos enviados cobre SerComtel e FastPack. Envie o material para completar esta página.'
+  },
+  {
+    id: 'fastpack', cat: 'voz', icone: 'phone', nome: 'FastPack',
+    serve: 'Pacote de voz para a empresa, que faz parte de clientes Horizons.',
+    pontos: ['Pacote de voz', 'Parte da SerComtel', 'Composição varia por cliente', 'Detalhes a confirmar'],
+    simples: 'É o pacote de telefonia da empresa, com as linhas e os recursos de voz contratados.',
+    comparacao: 'O FastPack é o pacote de voz. A SerComtel é o conjunto maior de serviços de telefonia.',
+    quem: ['Empresas que precisam de telefonia para atender e ligar para clientes'],
+    traz: [
+      'Pacote de serviços de voz',
+      'A CONFIRMAR: o que compõe o pacote (linhas, ramais, minutos, 0800)'
+    ],
+    ficha: [['Detalhes do produto', 'A confirmar'], ['Suporte', 'A confirmar']],
+    naoConfundir: [['FastPack × SerComtel', 'O FastPack é o pacote de voz que faz parte da SerComtel.']],
+    termos: ['ramal', '0800'],
+    todo: 'A CONFIRMAR: nenhum dos descritivos enviados cobre SerComtel e FastPack. Envie o material para completar esta página.'
+  },
+
+  {
+    id: 'svas', cat: 'beneficios', icone: 'gift', nome: 'SVAs (Biblioteca virtual e bônus)',
+    serve: 'Bônus que vêm de graça junto com o plano, como a biblioteca virtual, o clube de descontos e as revistas digitais.',
+    pontos: ['Biblioteca virtual', 'Sempre vem junto com o plano', 'Bônus, sem custo extra', 'Clube de descontos e revistas'],
+    simples: 'SVA significa Serviço de Valor Agregado. No plano, ele aparece como Biblioteca virtual: um bônus que sempre vem junto com a internet e é apresentado ao cliente como gratuito.',
+    comparacao: 'É como o brinde que acompanha uma compra: a internet é o que o cliente contratou, e a biblioteca virtual é o bônus que ele ganha junto.',
+    quem: ['Todo cliente que contrata o plano: o bônus sempre vem junto'],
+    traz: [
+      'Biblioteca virtual (Ligga Biblioteca): livros digitais, com títulos novos todo mês, que ficam no perfil do assinante',
+      'Clube Ligga de Vantagens: cupons e descontos em mais de 500 estabelecimentos físicos e online, com reduções de até 60%',
+      'Ligga Revistas: revistas digitais de circulação nacional, atualizadas com frequência',
+      'Tudo isso sem custo extra: faz parte do plano'
+    ],
+    ficha: [['Como aparece no plano', 'Biblioteca virtual'], ['Custo para o cliente', 'Gratuito, incluso no plano'], ['Vem junto com o plano?', 'Sempre'], ['Plano Ouro (IP Internet Corporativa)', '4 acessos ao Clube, 4 livros digitais e 3 revistas digitais por mês']],
+    naoConfundir: [['SVA × plano de internet', 'A velocidade e o IP são do plano de internet. O SVA é só o bônus que vem junto.'], ['SVA × serviço cobrado à parte', 'O SVA não é vendido separado e não tem valor extra: é um bônus do plano.']],
+    termos: ['sva'],
+    todo: 'A CONFIRMAR: como o cliente acessa a biblioteca virtual (endereço, login e primeiro acesso).'
+  }
+];
+
+var TERMOS = {
+  'ip': ['IP', 'Endereço de um aparelho ou de uma empresa na internet. É como o endereço de uma casa.'],
+  'ip-fixo': ['IP fixo', 'Endereço que não muda nunca. Permite que a empresa seja encontrada na internet e que acessos sejam liberados por endereço.'],
+  'ip-dinamico': ['IP dinâmico', 'Endereço que pode mudar de tempos em tempos. É o padrão da internet residencial.'],
+  'cgnat': ['CGNAT', 'Técnica em que vários clientes dividem o mesmo IP. Pode limitar alguns usos. O IP Direto evita isso porque o IP é exclusivo da empresa.'],
+  'simetrica': ['Velocidade simétrica', 'Download e upload na mesma velocidade. É importante para enviar arquivos, fazer backup e videochamadas.'],
+  'assimetrica': ['Velocidade assimétrica', 'Quando o upload é menor que o download.'],
+  'link-dedicado': ['Link dedicado', 'Conexão reservada só para a empresa. A velocidade contratada não é dividida com outros clientes.'],
+  'gpon': ['GPON', 'Tecnologia de fibra óptica que atende vários clientes a partir de uma mesma fibra. É usada na internet residencial e no Ligga Business.'],
+  'metro': ['Metro Ethernet', 'Rede de fibra da operadora na cidade, que entrega links dedicados de velocidades mais altas.'],
+  'vpn': ['VPN', 'Conexão privada e protegida. Só a empresa usa. No RAV, os dados da empresa andam em uma VPN exclusiva dentro da rede da operadora.'],
+  'mpls': ['MPLS', 'Tecnologia que a operadora usa para criar redes privadas para clientes dentro da própria rede.'],
+  'vlan': ['VLAN', 'Divisão de uma rede em partes separadas, como se fossem redes diferentes.'],
+  'ponto-a-ponto': ['Ponto a ponto', 'Ligação entre dois lugares apenas, por exemplo matriz e filial.'],
+  'edd': ['EDD', 'Equipamento que a Ligga instala no cliente para entregar o serviço. Fica em comodato.'],
+  'ont': ['ONT', 'Modem de fibra instalado no cliente. É a "porta de entrada" da fibra.'],
+  'comodato': ['Comodato', 'O equipamento é emprestado ao cliente enquanto o contrato existe. Não é do cliente.'],
+  'redundancia': ['Redundância', 'Um segundo caminho ou segunda fibra, para a conexão continuar funcionando se o principal falhar.'],
+  'bgp': ['BGP', 'Protocolo usado por quem tem um sistema autônomo (AS) para trocar rotas na internet. Só é necessário para clientes técnicos, como provedores.'],
+  'as': ['AS (sistema autônomo)', 'Rede com administração própria na internet, comum em provedores e grandes empresas.'],
+  'ptt': ['PTT', 'Ponto de Troca de Tráfego. Local onde vários provedores se conectam para trocar dados entre si.'],
+  'viabilidade': ['Viabilidade técnica', 'Análise que verifica se é possível levar o serviço ao endereço do cliente. Em muitos produtos, é obrigatória acima de 100 Mbps.'],
+  'sva': ['SVA', 'Serviço de Valor Agregado. Bônus que sempre vem junto com o plano, como a biblioteca virtual, e é apresentado como gratuito.'],
+  'firewall': ['Firewall', 'Barreira que controla o que pode entrar e sair da rede da empresa.'],
+  'ddos': ['DDoS', 'Ataque que lota a conexão com tráfego falso para tirar o serviço do ar.'],
+  'backup': ['Backup', 'Cópia de segurança dos dados, para recuperar caso algo seja perdido ou danificado.'],
+  '2fa': ['Autenticação de 2 fatores (2FA)', 'Segunda confirmação de identidade ao entrar, por exemplo um código no celular.'],
+  'lan': ['LAN', 'Rede local: os computadores e aparelhos dentro de uma mesma empresa ou prédio.'],
+  'ramal': ['Ramal', 'Cada telefone interno de uma empresa.'],
+  '0800': ['0800', 'Número em que a ligação é paga por quem recebe, não por quem liga.'],
+  'sla': ['SLA', 'Acordo de nível de serviço. Define metas como disponibilidade e prazo de reparo.'],
+  'matriz': ['Matriz e filial', 'Matriz é a unidade principal da empresa. Filiais são as outras unidades.']
+};
+
+var GLOSS_ORDER = ['ip', 'ip-fixo', 'ip-dinamico', 'cgnat', 'simetrica', 'assimetrica', 'link-dedicado', 'gpon', 'metro', 'vpn', 'mpls', 'vlan', 'ponto-a-ponto', 'edd', 'ont', 'comodato', 'redundancia', 'bgp', 'as', 'ptt', 'viabilidade', 'sva', 'firewall', 'ddos', 'backup', '2fa', 'lan', 'ramal', '0800', 'sla', 'matriz'];
+
+/* ============================================================
+   MONTAGEM
+   ============================================================ */
+var pend = 0;
+function t(s) {
+  var i = s.indexOf('A CONFIRMAR:');
+  if (i === -1) return s;
+  pend++;
+  return s.slice(0, i) + '<span class="todo"><b>A confirmar</b>' + s.slice(i + 12).trim() + '</span>';
+}
+function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + t(x) + '</li>'; }).join('') + '</ul>'; }
+function byId(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+function catName(id) { return CATS.filter(function (c) { return c.id === id; })[0].nome; }
+
+function card(p) {
+  return '<a class="pcard cat-' + cat(p.cat).cor + '" href="#p-' + p.id + '">' + ico(p.icone) + '<h3>' + p.nome + '</h3>' +
+    '<p class="what">' + p.serve + '</p>' +
+    '<ul class="checks">' + p.pontos.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+    '<span class="more">Saiba mais ›</span></a>';
+}
+function sico(n) { return '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + n + '</svg></span>'; }
+
+var tab = 'conectividade';
+function homeHtml() {
+  var c = cat(tab);
+  var h = '<h1 class="biglabel">Soluções corporativas</h1>' +
+    '<p class="sub">Cada produto está explicado do zero, em linguagem simples. Escolha uma categoria e abra o produto. Primeira vez? Comece por <a href="#comece" style="color:var(--accent);font-weight:700">Comece aqui</a>.</p>' +
+    '<div class="tabs" role="group" aria-label="Categorias">' +
+    CATS.map(function (x) {
+      return '<button type="button" class="tab" data-cat="' + x.id + '" aria-pressed="' + (x.id === tab) + '">' + x.nome + '</button>';
+    }).join('') +
+    '</div><p class="catline">' + c.frase + '</p>' +
+    '<div class="cards">' + P.filter(function (p) { return p.cat === tab; }).map(card).join('') + '</div>';
+  return h;
+}
+
+function productHtml(p) {
+  var c = cat(p.cat);
+  var h = '<a class="back" href="#inicio">← Voltar para os produtos</a>' +
+    '<div class="cat-' + c.cor + '"><div class="hero"><span class="pill">' + c.nome + '</span>' +
+    '<div class="head">' + ico(p.icone) + '<h1>' + p.nome + '</h1></div>' +
+    '<p class="lead">' + p.serve + '</p></div>' +
+    '<div class="simple"><b>Em palavras simples</b><p>' + p.simples + '</p></div>' +
+    '<h2>Para entender melhor</h2><p class="compare">' + p.comparacao + '</p>' +
+    '<div class="two"><div><h2>Para quem é</h2>' + ul(p.quem).replace('<ul>', '<ul class="checklist">') + '</div>' +
+    '<div><h2>O que o cliente recebe</h2>' + ul(p.traz).replace('<ul>', '<ul class="checklist">') + '</div></div>' +
+    '<h2>Dados rápidos</h2><dl class="facts">' + p.ficha.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + t(f[1]) + '</dd></div>'; }).join('') + '</dl>';
+  if (p.atencao) h += '<p class="notice">' + p.atencao + '</p>';
+  if (p.naoConfundir && p.naoConfundir.length) {
+    h += '<h2>Não confunda</h2>' + p.naoConfundir.map(function (n) { return '<div class="notmix"><b>' + n[0] + '</b>' + n[1] + '</div>'; }).join('');
+  }
+  if (p.todo) h += '<p style="margin-top:1.5rem">' + t(p.todo) + '</p>';
+  if (p.termos && p.termos.length) {
+    h += '<h2>Palavras desta página</h2><dl class="words">' + p.termos.map(function (k) {
+      return '<div class="term"><dt>' + TERMOS[k][0] + '</dt><dd>' + TERMOS[k][1] + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  h += '<h2>Ver outro produto</h2><div class="others">' + P.filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).map(function (x) { return '<a href="#p-' + x.id + '">' + x.nome + '</a>'; }).join('') + '<a href="#inicio">Todos os tipos de produto</a></div></div>';
+  return h;
+}
+
+function comeceHtml() {
+  return '<a class="back" href="#inicio">← Início</a><p class="kicker">Para quem está começando</p><h1>Internet de casa e internet de empresa</h1>' +
+    '<p class="sub">Você já conhece a internet residencial. A internet de empresa parece igual, mas tem diferenças que o cliente corporativo vê como essenciais.</p>' +
+    '<div class="tablewrap"><table><thead><tr><th></th><th>Internet de casa</th><th>Internet de empresa</th></tr></thead><tbody>' +
+    '<tr><td>Endereço IP</td><td>Normalmente muda e pode ser dividido com outros clientes</td><td>Pode ser fixo e exclusivo da empresa</td></tr>' +
+    '<tr><td>Velocidade</td><td>Download costuma ser maior que upload</td><td>Muitas vezes simétrica: download igual ao upload</td></tr>' +
+    '<tr><td>Uso</td><td>Navegar, streaming, jogos</td><td>Sistemas, servidores, voz, videoconferência, ligação entre unidades</td></tr>' +
+    '<tr><td>Atendimento</td><td>Central comum</td><td>Central exclusiva para empresas, 24 horas, 7 dias</td></tr>' +
+    '<tr><td>Instalação</td><td>Rápida e padrão</td><td>Passa por análise de viabilidade e leva até 21 dias úteis</td></tr>' +
+    '<tr><td>Equipamento</td><td>Modem do cliente ou da operadora</td><td>Equipamento da operadora, cedido em comodato</td></tr>' +
+    '</tbody></table></div>' +
+    '<h2>Os três tipos de produto</h2>' +
+    '<div class="two"><div><h3>1. Levar internet</h3><p>O cliente quer acessar a internet. Exemplos: Ligga Business, IP Direto, Fibra Connect.</p></div>' +
+    '<div><h3>2. Ligar as unidades da empresa</h3><p>O cliente quer que a matriz e as filiais conversem entre si, em rede privada. Exemplos: RAV, RAV L2, EHSN, SD-WAN.</p></div>' +
+    '<div><h3>3. Serviços extras</h3><p>O cliente quer proteção, cópia de segurança, telefonia ou benefícios. Exemplos: Anti-DDoS, Cloud Backup, SerComtel e SVAs.</p></div></div>' +
+    '<h2>A dúvida mais comum</h2><div class="notmix"><b>"Internet" e "rede entre unidades" são coisas diferentes</b>O RAV e os produtos parecidos não dão acesso à internet. Eles só conectam os pontos da empresa entre si. Um cliente pode ter os dois: internet em cada unidade e uma rede privada ligando todas.</div>' +
+    '<p style="margin-top:1.5rem"><a class="back" href="#glossario">Ver o glossário completo →</a></p>';
+}
+
+function qualHtml() {
+  var rows = [
+    ['Só quer internet rápida para o escritório', 'ligga-business', 'Ligga Business'],
+    ['Quer oferecer internet em fibra aos funcionários, com preço especial', 'business-ic', 'Ligga Business IC'],
+    ['Precisa de IP fixo, hospeda sistema ou site, usa VPN ou voz pela internet', 'ip-direto', 'IP Direto'],
+    ['Quer IP fixo e também os benefícios extras (clube, livros, revistas)', 'ip-sva', 'IP Internet Corporativa com SVA'],
+    ['Quer um link dedicado, com opção de upload menor, de aumentar a velocidade ou de fibra reserva', 'fibra-connect', 'Fibra Connect'],
+    ['Quer ligar a matriz e várias filiais em rede privada, sem internet', 'rav', 'RAV'],
+    ['Quer ligar apenas dois pontos, como se fosse um cabo de rede', 'rav-l2', 'RAV L2'],
+    ['É provedor de internet e quer se conectar a um PTT', 'rav-ptt', 'RAV PTT'],
+    ['Quer uma central de alta velocidade ligada a vários pontos', 'ehsn', 'EHSN'],
+    ['Quer gerenciar e proteger as conexões de várias filiais por software', 'sd-wan', 'SD-WAN'],
+    ['Teme ataques que derrubam a internet da empresa', 'anti-ddos', 'Anti-DDoS'],
+    ['Quer guardar cópia dos dados na nuvem', 'cloud-backup', 'Cloud Backup'],
+    ['Quer telefonia para a empresa', 'sercomtel', 'SerComtel e FastPack']
+  ];
+  rows[0][1] = 'business';
+  return '<a class="back" href="#inicio">← Início</a><p class="kicker">Mapa de decisão</p><h1>Qual produto é?</h1>' +
+    '<p class="sub">Leia o que o cliente precisa na coluna da esquerda e abra o produto indicado.</p>' +
+    '<div class="tablewrap"><table><thead><tr><th>O cliente quer…</th><th>Produto</th></tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr><td style="font-weight:400">' + r[0] + '</td><td><a href="#p-' + r[1] + '">' + r[2] + '</a></td></tr>'; }).join('') +
+    '</tbody></table></div>';
+}
+
+function faturaHtml() {
+  return '<a class="back" href="#inicio">← Início</a><p class="kicker">Cobrança</p><h1>O que pode aparecer na fatura</h1>' +
+    '<p class="sub">Os descritivos dos produtos de conectividade e RAV seguem a mesma lógica de cobrança. Conhecer essas linhas ajuda a explicar a fatura.</p>' +
+    '<div class="tablewrap"><table><thead><tr><th>Cobrança</th><th>O que é</th></tr></thead><tbody>' +
+    '<tr><td>Mensalidade</td><td>Valor fixo por mês, por ponto, de acordo com a velocidade contratada. Os preços são tabelados.</td></tr>' +
+    '<tr><td>Taxa de instalação</td><td>Cobrada uma única vez, por ponto contratado.</td></tr>' +
+    '<tr><td>Taxa de acesso</td><td>Cobrada só quando é preciso passar mais de 300 metros de fibra para chegar ao cliente. O valor é calculado sobre o que passar disso.</td></tr>' +
+    '<tr><td>Cloud Backup</td><td>Mensalidade fixa conforme a capacidade (50, 100, 250 ou 500 GB). Quanto maior o prazo do contrato, menor o valor mensal.</td></tr>' +
+    '<tr><td>SVAs (Biblioteca virtual)</td><td>Bônus que vem junto com o plano e é apresentado como gratuito. Não é uma cobrança à parte.</td></tr>' +
+    '</tbody></table></div>' +
+    '<h2>Detalhes que ajudam</h2>' + ul([
+      'A mensalidade é por ponto. Cliente com duas unidades tem dois pontos, e cada um tem a sua mensalidade.',
+      'Os descritivos de IP Direto, Fibra Connect e RAV informam "não cobra degrau". ' + 'A CONFIRMAR: o que isso significa na fatura, para explicar ao cliente.',
+      'O equipamento cedido em comodato não é cobrado à parte. Ele precisa ser devolvido ao fim do contrato.',
+      'A velocidade contratada pode ser menor que a velocidade que o cliente mede por fatores do lado dele, como equipamentos internos.'
+    ]);
+}
+
+function glossHtml() {
+  return '<a class="back" href="#inicio">← Início</a><p class="kicker">Consulta rápida</p><h1>Glossário</h1>' +
+    '<p class="sub">Palavras que aparecem nos produtos, explicadas de forma simples.</p><dl class="words">' +
+    GLOSS_ORDER.map(function (k) { return '<div class="term"><dt>' + TERMOS[k][0] + '</dt><dd>' + TERMOS[k][1] + '</dd></div>'; }).join('') + '</dl>';
+}
+
+/* busca */
+var index = [];
+P.forEach(function (p) {
+  index.push({ href: '#p-' + p.id, cor: cat(p.cat).cor, nome: p.nome, resumo: p.serve, texto: norm([p.nome, p.serve, p.simples, p.traz.join(' '), p.pontos.join(' ')].join(' ')) });
+});
+GLOSS_ORDER.forEach(function (k) {
+  index.push({ href: '#glossario', nome: TERMOS[k][0], resumo: TERMOS[k][1], texto: norm(TERMOS[k][0] + ' ' + TERMOS[k][1]), termo: true });
+});
+
+var main = document.getElementById('main');
+var input = document.getElementById('busca');
+
+function route() {
+  var id = location.hash.slice(1) || 'inicio';
+  input.value = '';
+  var html;
+  if (id.indexOf('p-') === 0 && byId(id.slice(2))) html = productHtml(byId(id.slice(2)));
+  else if (id === 'comece') html = comeceHtml();
+  else if (id === 'qual') html = qualHtml();
+  else if (id === 'fatura') html = faturaHtml();
+  else if (id === 'glossario') html = glossHtml();
+  else html = homeHtml();
+  pend = 0;
+  main.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function buscar() {
+  var q = norm(input.value.trim());
+  if (!q) { route(); return; }
+  var r = index.filter(function (x) { return x.texto.indexOf(q) !== -1; });
+  main.innerHTML = '<a class="back" href="#inicio">← Início</a><h1>Resultados</h1>' +
+    (r.length
+      ? '<p class="sub">' + r.length + (r.length === 1 ? ' resultado' : ' resultados') + '</p><div class="cards">' +
+        r.map(function (x) { return '<a class="pcard' + (x.cor ? ' cat-' + x.cor : '') + '" href="' + x.href + '"><h3>' + x.nome + '</h3><p class="what">' + x.resumo + '</p><span class="more">' + (x.termo ? 'Ver no glossário →' : 'Ver explicação →') + '</span></a>'; }).join('') + '</div>'
+      : '<p class="empty">Nada encontrado. Tente outra palavra, como "IP", "fibra" ou "backup".</p>');
+}
+
+main.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.tab') : null;
+  if (!b) return;
+  tab = b.getAttribute('data-cat');
+  main.innerHTML = homeHtml();
+});
+input.addEventListener('input', buscar);
+window.addEventListener('hashchange', route);
+route();
+</script>
+
+</body></html>
